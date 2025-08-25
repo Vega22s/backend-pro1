@@ -7,11 +7,6 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// ---------- Server status ---------
-const PORT = 3000;
-app.listen(PORT, () => {
-    console.log('Server is running at ' + PORT);
-
 // ---------- insert by user ----------
 app.post('/expenses', (req, res) => {
   const { user_id, item, paid, date } = req.body;
@@ -73,5 +68,11 @@ app.post('/login', (req, res) => {
             res.status(401).send('Incorrect password');
         }
     });
+});
+
+// ---------- Server starts ---------
+const PORT = 3000;
+app.listen(PORT, () => {
+    console.log('Server is running at ' + PORT);
 });
 
