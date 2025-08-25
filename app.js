@@ -68,8 +68,6 @@ app.delete('/expenses/:id', (req, res) => {
     });
 });
 
-
-
 // ---------- Server starts ---------
 const PORT = 3000;
 app.listen(PORT, () => {
